@@ -1,0 +1,255 @@
+<section id="projects" class="projects-section" #projectsSection>
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">Showcasing my latest work and technical achievements</p>
+    </div>
+
+    <!-- Project Filters -->
+    <div class="project-filters">
+      <div class="filter-buttons">
+        <button 
+          *ngFor="let category of projectCategories"
+          [class.active]="activeFilter === category.value"
+          class="filter-btn"
+          (click)="filterProjects(category.value)"
+        >
+          {{ category.label }}
+          <span class="count">{{ category.count }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid">
+      <div 
+        *ngFor="let project of filteredProjects" 
+        class="project-card"
+        (click)="openProjectDialog(project)"
+      >
+        <div class="project-image">
+          <div class="image-placeholder">
+            <i class="pi pi-image placeholder-icon"></i>
+          </div>
+          <div class="project-overlay">
+            <div class="overlay-content">
+              <button class="view-btn">
+                <i class="pi pi-eye"></i>
+                <span>View Details</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">{{ project.title }}</h3>
+            <div class="project-meta">
+              <p-tag 
+                [value]="getStatusLabel(project.status)" 
+                [severity]="getStatusSeverity(project.status)"
+                styleClass="status-tag"
+              ></p-tag>
+              <span class="project-year">{{ project.year }}</span>
+            </div>
+          </div>
+          
+          <p class="project-description">{{ project.shortDescription }}</p>
+          
+          <div class="project-technologies">
+            <p-chip 
+              *ngFor="let tech of project.technologies.slice(0, 4)" 
+              [label]="tech"
+              styleClass="tech-chip"
+            ></p-chip>
+            <span *ngIf="project.technologies.length > 4" class="more-tech">
+              +{{ project.technologies.length - 4 }} more
+            </span>
+          </div>
+          
+          <div class="project-footer">
+            <div class="project-info">
+              <span class="duration">
+                <i class="pi pi-clock"></i>
+                {{ project.duration }}
+              </span>
+              <span class="role">
+                <i class="pi pi-user"></i>
+                {{ project.role }}
+              </span>
+            </div>
+            <div class="project-actions">
+              <button 
+                *ngIf="project.demoUrl" 
+                class="action-btn demo-btn"
+                (click)="$event.stopPropagation()"
+              >
+                <i class="pi pi-external-link"></i>
+              </button>
+              <button 
+                *ngIf="project.sourceUrl" 
+                class="action-btn source-btn"
+                (click)="$event.stopPropagation()"
+              >
+                <i class="pi pi-github"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Statistics -->
+    <div class="project-stats">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="pi pi-check-circle"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-number">{{ completedProjectsCount }}+</div>
+            <div class="stat-label">Completed Projects</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="pi pi-code"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Technologies Used</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="pi pi-users"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-number">8+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="pi pi-star"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-number">2+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Detail Dialog -->
+  <p-dialog 
+    [(visible)]="projectDialogVisible" 
+    [modal]="true" 
+    [style]="{width: '90vw', maxWidth: '800px'}"
+    [closable]="true"
+    styleClass="project-dialog"
+    (onHide)="closeProjectDialog()"
+  >
+    <ng-template pTemplate="header">
+      <div class="dialog-header" *ngIf="selectedProject">
+        <h3>{{ selectedProject.title }}</h3>
+        <p-tag 
+          [value]="getStatusLabel(selectedProject.status)" 
+          [severity]="getStatusSeverity(selectedProject.status)"
+        ></p-tag>
+      </div>
+    </ng-template>
+
+    <div class="dialog-content" *ngIf="selectedProject">
+      <div class="project-overview">
+        <div class="project-image-large">
+          <div class="image-placeholder-large">
+            <i class="pi pi-image placeholder-icon"></i>
+          </div>
+        </div>
+        
+        <div class="project-details">
+          <p class="project-description-full">{{ selectedProject.description }}</p>
+          
+          <div class="project-meta-grid">
+            <div class="meta-item">
+              <strong>Duration:</strong> {{ selectedProject.duration }}
+            </div>
+            <div class="meta-item">
+              <strong>Year:</strong> {{ selectedProject.year }}
+            </div>
+            <div class="meta-item">
+              <strong>Role:</strong> {{ selectedProject.role }}
+            </div>
+            <div class="meta-item" *ngIf="selectedProject.teamSize">
+              <strong>Team Size:</strong> {{ selectedProject.teamSize }} members
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="project-sections">
+        <div class="section-item">
+          <h4><i class="pi pi-cog"></i> Technologies Used</h4>
+          <div class="tech-grid">
+            <p-chip 
+              *ngFor="let tech of selectedProject.technologies" 
+              [label]="tech"
+              styleClass="dialog-tech-chip"
+            ></p-chip>
+          </div>
+        </div>
+        
+        <div class="section-item">
+          <h4><i class="pi pi-list"></i> Key Features</h4>
+          <ul class="feature-list">
+            <li *ngFor="let feature of selectedProject.features">
+              <i class="pi pi-check"></i>
+              <span>{{ feature }}</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="section-item">
+          <h4><i class="pi pi-exclamation-triangle"></i> Challenges Overcome</h4>
+          <ul class="challenge-list">
+            <li *ngFor="let challenge of selectedProject.challenges">
+              <i class="pi pi-bolt"></i>
+              <span>{{ challenge }}</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="section-item">
+          <h4><i class="pi pi-trophy"></i> Outcomes & Results</h4>
+          <ul class="outcome-list">
+            <li *ngFor="let outcome of selectedProject.outcomes">
+              <i class="pi pi-star"></i>
+              <span>{{ outcome }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="project-actions-dialog">
+        <button 
+          *ngIf="selectedProject.demoUrl" 
+          pButton 
+          type="button" 
+          label="View Live Demo" 
+          icon="pi pi-external-link" 
+          class="p-button-rounded demo-button"
+        ></button>
+        <button 
+          *ngIf="selectedProject.sourceUrl" 
+          pButton 
+          type="button" 
+          label="View Source Code" 
+          icon="pi pi-github" 
+          class="p-button-outlined p-button-rounded source-button"
+        ></button>
+      </div>
+    </div>
+  </p-dialog>
+</section>

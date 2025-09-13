@@ -1,0 +1,53 @@
+<header class="header" [class.scrolled]="isScrolled">
+  <div class="container">
+    <nav class="navbar">
+      <!-- Logo/Brand -->
+      <div class="brand">
+        <a href="#home" (click)="scrollToSection('home')" class="logo">
+          <span class="logo-text">Aman</span>
+          <span class="logo-dot">.</span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="nav-menu" [class.active]="isMobileMenuOpen">
+        <ul class="nav-list">
+          <li class="nav-item" *ngFor="let item of menuItems">
+            <a 
+              class="nav-link" 
+              [href]="'#' + item.fragment" 
+              (click)="scrollToSection(item.fragment || '')"
+            >
+              <i [class]="item.icon"></i>
+              <span>{{ item.label }}</span>
+            </a>
+          </li>
+        </ul>
+        
+        <!-- CTA Button -->
+        <div class="nav-cta">
+          <button 
+            pButton 
+            type="button" 
+            label="Download CV" 
+            icon="pi pi-download" 
+            class="p-button-outlined resume-btn"
+            (click)="downloadResume()"
+          ></button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <div class="mobile-toggle" (click)="toggleMobileMenu()">
+        <div class="hamburger" [class.active]="isMobileMenuOpen">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-overlay" [class.active]="isMobileMenuOpen" (click)="toggleMobileMenu()"></div>
+</header>

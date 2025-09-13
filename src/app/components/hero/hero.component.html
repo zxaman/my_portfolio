@@ -1,0 +1,106 @@
+<section id="home" class="hero">
+  <div class="hero-background">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+  </div>
+  
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text fade-in-left">
+        <div class="greeting">
+          <span class="wave">👋</span>
+          <span>Hello, I'm</span>
+        </div>
+        
+        <h1 class="hero-name">
+          <span class="first-name">Aman</span>
+          <span class="last-name">Kumar</span>
+        </h1>
+        
+        <div class="hero-role">
+          <span class="role-text">I'm a </span>
+          <span class="typing-text">{{ displayText }}</span>
+          <span class="cursor">|</span>
+        </div>
+        
+        <p class="hero-description">
+          Passionate Full Stack Software Engineer with 2+ years of experience in developing 
+          scalable web applications using Angular, React, Node.js, and modern technologies. 
+          Dedicated to delivering high-quality solutions and continuous learning.
+        </p>
+        
+        <div class="hero-cta">
+          <button 
+            pButton 
+            type="button" 
+            label="Get In Touch" 
+            icon="pi pi-envelope" 
+            class="p-button-rounded cta-primary"
+            (click)="scrollToContact()"
+          ></button>
+          
+          <button 
+            pButton 
+            type="button" 
+            label="View My Work" 
+            icon="pi pi-external-link" 
+            class="p-button-outlined p-button-rounded cta-secondary"
+            (click)="scrollToProjects()"
+          ></button>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">2+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Technologies</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual fade-in-right">
+        <div class="profile-card">
+          <div class="profile-image">
+            <div class="image-placeholder">
+              <i class="pi pi-user profile-icon"></i>
+            </div>
+            <div class="image-border"></div>
+          </div>
+          
+          <div class="floating-icons">
+            <div class="tech-icon icon-1">
+              <i class="pi pi-code"></i>
+            </div>
+            <div class="tech-icon icon-2">
+              <i class="pi pi-desktop"></i>
+            </div>
+            <div class="tech-icon icon-3">
+              <i class="pi pi-mobile"></i>
+            </div>
+            <div class="tech-icon icon-4">
+              <i class="pi pi-database"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="scroll-indicator">
+      <div class="scroll-arrow">
+        <i class="pi pi-chevron-down"></i>
+      </div>
+      <span class="scroll-text">Scroll Down</span>
+    </div>
+  </div>
+</section>

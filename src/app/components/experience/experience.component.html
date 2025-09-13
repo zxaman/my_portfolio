@@ -1,0 +1,127 @@
+<section id="experience" class="experience-section" #experienceSection>
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-subtitle">My professional journey and achievements</p>
+    </div>
+
+    <!-- Work Statistics -->
+    <div class="work-stats">
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of workStats">
+          <div class="stat-icon">
+            <i [class]="'pi ' + stat.icon"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience Timeline -->
+    <div class="experience-timeline">
+      <p-timeline 
+        [value]="experiences" 
+        layout="vertical" 
+        align="alternate"
+      >
+        <ng-template pTemplate="marker" let-experience>
+          <div class="timeline-marker" [style.background-color]="experience.color">
+            <i [class]="'pi ' + experience.icon"></i>
+          </div>
+        </ng-template>
+
+        <ng-template pTemplate="content" let-experience let-i="index">
+          <div class="experience-card" [class.left]="i % 2 === 0" [class.right]="i % 2 !== 0">
+            <div class="card-header">
+              <div class="job-info">
+                <h3 class="job-title">{{ experience.title }}</h3>
+                <h4 class="company-name">
+                  <i class="pi pi-building company-icon"></i>
+                  {{ experience.company }}
+                </h4>
+                <div class="location-period">
+                  <span class="location">
+                    <i class="pi pi-map-marker"></i>
+                    {{ experience.location }}
+                  </span>
+                  <span class="period">
+                    <i class="pi pi-calendar"></i>
+                    {{ experience.period }}
+                  </span>
+                </div>
+              </div>
+              <div class="job-meta">
+                <div class="duration-badge">
+                  <span class="duration">{{ experience.duration }}</span>
+                </div>
+                <div class="type-badge" [style.background-color]="getTypeColor(experience.type)">
+                  <span class="type">{{ getTypeLabel(experience.type) }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <p class="job-description">{{ experience.description }}</p>
+              
+              <div class="responsibilities-section" *ngIf="experience.responsibilities && experience.responsibilities.length > 0">
+                <h5 class="section-title">Key Responsibilities:</h5>
+                <ul class="responsibilities-list">
+                  <li *ngFor="let responsibility of experience.responsibilities" class="responsibility-item">
+                    <i class="pi pi-check responsibility-icon"></i>
+                    <span>{{ responsibility }}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="technologies-section" *ngIf="experience.technologies && experience.technologies.length > 0">
+                <h5 class="section-title">Technologies Used:</h5>
+                <div class="technologies-grid">
+                  <p-chip 
+                    *ngFor="let tech of experience.technologies" 
+                    [label]="tech"
+                    styleClass="tech-chip"
+                  ></p-chip>
+                </div>
+              </div>
+
+              <div class="achievements-section" *ngIf="experience.achievements && experience.achievements.length > 0">
+                <h5 class="section-title">Key Achievements:</h5>
+                <ul class="achievements-list">
+                  <li *ngFor="let achievement of experience.achievements" class="achievement-item">
+                    <i class="pi pi-star achievement-icon"></i>
+                    <span>{{ achievement }}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </p-timeline>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="cta-section text-center">
+      <h3 class="cta-title">Interested in working together?</h3>
+      <p class="cta-description">Let's discuss how I can contribute to your team and projects</p>
+      <div class="cta-buttons">
+        <button 
+          pButton 
+          type="button" 
+          label="Get In Touch" 
+          icon="pi pi-envelope" 
+          class="p-button-rounded cta-primary"
+        ></button>
+        <button 
+          pButton 
+          type="button" 
+          label="Download Resume" 
+          icon="pi pi-download" 
+          class="p-button-outlined p-button-rounded cta-secondary"
+        ></button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+<section id="education" class="education-section" #educationSection>
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title">Education</h2>
+      <p class="section-subtitle">My academic journey and qualifications</p>
+    </div>
+
+    <div class="education-content">
+      <div class="education-timeline">
+        <p-timeline 
+          [value]="educationData" 
+          layout="vertical" 
+          align="alternate"
+        >
+          <ng-template pTemplate="marker" let-education>
+            <div class="timeline-marker" [style.background-color]="education.color">
+              <i [class]="'pi ' + education.icon"></i>
+            </div>
+          </ng-template>
+
+          <ng-template pTemplate="content" let-education let-i="index">
+            <div class="education-card" [class.left]="i % 2 === 0" [class.right]="i % 2 !== 0">
+              <div class="card-header">
+                <div class="degree-info">
+                  <h3 class="degree-title">{{ education.degree }}</h3>
+                  <h4 class="institution-name">{{ education.institution }}</h4>
+                </div>
+                <div class="year-badge">
+                  <span class="year">{{ education.year }}</span>
+                  <span class="duration">{{ education.duration }}</span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <p class="description">{{ education.description }}</p>
+                
+                <div class="grade-info" *ngIf="education.grade">
+                  <i class="pi pi-trophy grade-icon"></i>
+                  <span class="grade">{{ education.grade }}</span>
+                </div>
+
+                <div class="subjects-section" *ngIf="education.subjects && education.subjects.length > 0">
+                  <h5 class="subjects-title">Key Subjects:</h5>
+                  <div class="subjects-grid">
+                    <p-chip 
+                      *ngFor="let subject of education.subjects" 
+                      [label]="subject"
+                      styleClass="subject-chip"
+                    ></p-chip>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </p-timeline>
+      </div>
+    </div>
+
+    <div class="certifications-section">
+      <h3 class="subsection-title text-center">Certifications & Achievements</h3>
+      <div class="certifications-grid">
+        <div class="certification-card" *ngFor="let cert of certifications">
+          <div class="cert-icon">
+            <i [class]="'pi ' + cert.icon"></i>
+          </div>
+          <div class="cert-info">
+            <h4 class="cert-name">{{ cert.name }}</h4>
+            <p class="cert-issuer">{{ cert.issuer }}</p>
+            <span class="cert-year">{{ cert.year }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

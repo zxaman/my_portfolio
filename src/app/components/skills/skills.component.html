@@ -1,0 +1,104 @@
+<section id="skills" class="skills-section" #skillsSection>
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title">My Skills</h2>
+      <p class="section-subtitle">Technologies and tools I work with</p>
+    </div>
+
+    <div class="skills-content">
+      <div class="skill-categories">
+        <div class="category-card" *ngFor="let category of skillCategories; let i = index">
+          <div class="category-header">
+            <div class="category-icon">
+              <i [class]="'pi ' + category.icon"></i>
+            </div>
+            <h3 class="category-title">{{ category.name }}</h3>
+          </div>
+
+          <div class="skills-list">
+            <div class="skill-item" *ngFor="let skill of category.skills">
+              <div class="skill-header">
+                <div class="skill-info">
+                  <div class="skill-icon" [style.background-color]="skill.color">
+                    <i [class]="'pi ' + skill.icon"></i>
+                  </div>
+                  <div class="skill-details">
+                    <span class="skill-name">{{ skill.name }}</span>
+                    <span class="skill-level-text">{{ getSkillLevelText(skill.level) }}</span>
+                  </div>
+                </div>
+                <div class="skill-percentage">{{ skill.level }}%</div>
+              </div>
+              
+              <div class="skill-progress">
+                <p-progressBar 
+                  [value]="skill.level" 
+                  [style]="{'height': '8px'}"
+                  [showValue]="false"
+                ></p-progressBar>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-section">
+        <h3 class="tools-title">Tools & Software</h3>
+        <div class="tools-grid">
+          <div class="tool-chip" *ngFor="let tool of tools">
+            <p-chip [label]="tool" [style]="{'margin': '0.25rem'}"></p-chip>
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-summary">
+        <div class="summary-card">
+          <div class="summary-header">
+            <i class="pi pi-chart-line summary-icon"></i>
+            <h3>Experience Summary</h3>
+          </div>
+          
+          <div class="summary-stats">
+            <div class="stat-item">
+              <div class="stat-icon">
+                <i class="pi pi-calendar"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number">2+</span>
+                <span class="stat-label">Years of Experience</span>
+              </div>
+            </div>
+            
+            <div class="stat-item">
+              <div class="stat-icon">
+                <i class="pi pi-code"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Technologies Learned</span>
+              </div>
+            </div>
+            
+            <div class="stat-item">
+              <div class="stat-icon">
+                <i class="pi pi-star"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">Projects Completed</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="summary-text">
+            <p>
+              I'm constantly learning and adapting to new technologies. My diverse skill set 
+              allows me to work effectively across the full stack, from creating engaging user 
+              interfaces to building robust backend systems.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

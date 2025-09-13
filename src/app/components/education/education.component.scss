@@ -1,0 +1,520 @@
+@use '../../shared/styles/variables' as *;
+@use '../../shared/styles/mixins' as *;
+
+.education-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23f1f5f9"><polygon points="0,100 1000,100 1000,0"/></svg>') no-repeat;
+    background-size: 100% 100px;
+    opacity: 0.7;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    margin-bottom: 80px;
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 700;
+      color: $primary-color;
+      margin-bottom: 20px;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(45deg, $accent-color, $secondary-color);
+        border-radius: 2px;
+      }
+    }
+
+    .section-subtitle {
+      font-size: 1.2rem;
+      color: $text-secondary;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  .education-timeline {
+    margin-bottom: 80px;
+
+    ::ng-deep .p-timeline {
+      .p-timeline-event {
+        min-height: 120px;
+
+        .p-timeline-event-content {
+          padding: 0;
+        }
+      }
+
+      .p-timeline-event-marker {
+        border: none;
+        background: transparent;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        z-index: 2;
+      }
+
+      .p-timeline-event-connector {
+        background: linear-gradient(180deg, $accent-color, $secondary-color);
+        width: 3px;
+      }
+    }
+
+    .timeline-marker {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      background: linear-gradient(45deg, $primary-color, $accent-color);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    .education-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 20px 0;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(45deg, $accent-color, $secondary-color);
+      }
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+
+      &.left {
+        margin-right: 40px;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          top: 30px;
+          right: -15px;
+          width: 0;
+          height: 0;
+          border-top: 15px solid transparent;
+          border-bottom: 15px solid transparent;
+          border-left: 15px solid white;
+        }
+      }
+
+      &.right {
+        margin-left: 40px;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          top: 30px;
+          left: -15px;
+          width: 0;
+          height: 0;
+          border-top: 15px solid transparent;
+          border-bottom: 15px solid transparent;
+          border-right: 15px solid white;
+        }
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+
+        .degree-info {
+          flex: 1;
+
+          .degree-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: $primary-color;
+            margin-bottom: 8px;
+            line-height: 1.3;
+          }
+
+          .institution-name {
+            font-size: 1.1rem;
+            color: $accent-color;
+            font-weight: 500;
+            margin: 0;
+          }
+        }
+
+        .year-badge {
+          background: linear-gradient(45deg, $primary-color, $accent-color);
+          color: white;
+          padding: 12px 20px;
+          border-radius: 25px;
+          text-align: center;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+          .year {
+            display: block;
+            font-weight: 600;
+            font-size: 1rem;
+          }
+
+          .duration {
+            display: block;
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 2px;
+          }
+        }
+      }
+
+      .card-body {
+        .description {
+          color: $text-secondary;
+          line-height: 1.6;
+          margin-bottom: 20px;
+          font-size: 1rem;
+        }
+
+        .grade-info {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 20px;
+          padding: 12px 18px;
+          background: linear-gradient(45deg, #f0f9ff, #e0f2fe);
+          border-radius: 12px;
+          border-left: 4px solid $accent-color;
+
+          .grade-icon {
+            color: $accent-color;
+            font-size: 1.2rem;
+          }
+
+          .grade {
+            font-weight: 600;
+            color: $primary-color;
+            font-size: 1rem;
+          }
+        }
+
+        .subjects-section {
+          .subjects-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: $primary-color;
+            margin-bottom: 15px;
+          }
+
+          .subjects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            ::ng-deep .subject-chip {
+              .p-chip {
+                background: linear-gradient(45deg, #f8fafc, #e2e8f0);
+                color: $primary-color;
+                border: 1px solid #cbd5e1;
+                font-size: 0.85rem;
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+
+                &:hover {
+                  background: linear-gradient(45deg, $accent-color, $secondary-color);
+                  color: white;
+                  transform: translateY(-2px);
+                  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .certifications-section {
+    .subsection-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: $primary-color;
+      margin-bottom: 50px;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(45deg, $accent-color, $secondary-color);
+        border-radius: 2px;
+      }
+    }
+
+    .certifications-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+
+      .certification-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e2e8f0;
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 3px;
+          background: linear-gradient(45deg, $accent-color, $secondary-color);
+        }
+
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .cert-icon {
+          width: 50px;
+          height: 50px;
+          background: linear-gradient(45deg, $primary-color, $accent-color);
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-size: 1.5rem;
+          flex-shrink: 0;
+        }
+
+        .cert-info {
+          flex: 1;
+
+          .cert-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: $primary-color;
+            margin-bottom: 8px;
+            line-height: 1.3;
+          }
+
+          .cert-issuer {
+            color: $text-secondary;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            line-height: 1.4;
+          }
+
+          .cert-year {
+            display: inline-block;
+            background: linear-gradient(45deg, #f0f9ff, #e0f2fe);
+            color: $accent-color;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #bae6fd;
+          }
+        }
+      }
+    }
+  }
+
+  // Responsive Design
+  @media (max-width: 768px) {
+    padding: 60px 0;
+
+    .section-header {
+      margin-bottom: 50px;
+
+      .section-title {
+        font-size: 2.2rem;
+      }
+
+      .section-subtitle {
+        font-size: 1rem;
+      }
+    }
+
+    .education-timeline {
+      .education-card {
+        margin: 15px 0;
+        padding: 20px;
+
+        &.left,
+        &.right {
+          margin-left: 0;
+          margin-right: 0;
+
+          &::after {
+            display: none;
+          }
+        }
+
+        .card-header {
+          .degree-info {
+            .degree-title {
+              font-size: 1.2rem;
+            }
+
+            .institution-name {
+              font-size: 1rem;
+            }
+          }
+
+          .year-badge {
+            padding: 8px 15px;
+
+            .year {
+              font-size: 0.9rem;
+            }
+
+            .duration {
+              font-size: 0.7rem;
+            }
+          }
+        }
+      }
+
+      ::ng-deep .p-timeline {
+        .p-timeline-event-marker {
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      .timeline-marker {
+        font-size: 1.2rem;
+      }
+    }
+
+    .certifications-section {
+      .subsection-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+      }
+
+      .certifications-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+
+        .certification-card {
+          padding: 20px;
+          gap: 15px;
+
+          .cert-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+          }
+
+          .cert-info {
+            .cert-name {
+              font-size: 1rem;
+            }
+
+            .cert-issuer {
+              font-size: 0.9rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Animation classes
+  &.animate {
+    .education-card {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideInUp 0.6s ease forwards;
+
+      &:nth-child(even) {
+        animation-delay: 0.2s;
+      }
+
+      &:nth-child(odd) {
+        animation-delay: 0.4s;
+      }
+    }
+
+    .certification-card {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideInUp 0.5s ease forwards;
+
+      @for $i from 1 through 6 {
+        &:nth-child(#{$i}) {
+          animation-delay: #{$i * 0.1}s;
+        }
+      }
+    }
+  }
+}
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

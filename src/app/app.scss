@@ -1,0 +1,20 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+// Smooth scrolling for the entire app
+html {
+  scroll-behavior: smooth;
+}
+
+// Ensure body doesn't have default margins
+body {
+  margin: 0;
+  padding: 0;
+}

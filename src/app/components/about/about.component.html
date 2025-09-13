@@ -1,0 +1,144 @@
+<section id="about" class="about-section" #aboutSection>
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Get to know me better</p>
+    </div>
+
+    <div class="about-content">
+      <div class="about-text fade-in-left">
+        <div class="intro-card">
+          <h3>Hello! I'm Aman Kumar</h3>
+          <p class="intro-text">
+            I'm a passionate Full Stack Software Engineer with 2+ years of experience in developing 
+            modern web applications. I specialize in frontend technologies like Angular and React, 
+            backend development with Node.js and Express, and database management with MongoDB and MySQL.
+          </p>
+          
+          <p class="intro-text">
+            My expertise includes creating responsive user interfaces, building RESTful APIs, 
+            implementing authentication systems, and deploying applications on cloud platforms. 
+            I'm passionate about writing clean, maintainable code and following industry best practices.
+          </p>
+          
+          <p class="intro-text">
+            I hold a Bachelor's degree in Computer Science and am constantly expanding my skill set 
+            through continuous learning and hands-on project development. I enjoy collaborating with 
+            teams to deliver high-quality software solutions.
+          </p>
+
+          <div class="cta-buttons">
+            <button 
+              pButton 
+              type="button" 
+              label="Download CV" 
+              icon="pi pi-download" 
+              class="p-button-rounded"
+              (click)="downloadResume()"
+            ></button>
+            
+            <button 
+              pButton 
+              type="button" 
+              label="Contact Me" 
+              icon="pi pi-envelope" 
+              class="p-button-outlined p-button-rounded"
+              (click)="scrollToContact()"
+            ></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-details fade-in-right">
+        <div class="personal-info-card">
+          <h4>Personal Information</h4>
+          <div class="info-grid">
+            <div class="info-item">
+              <i class="pi pi-user icon"></i>
+              <div class="info-content">
+                <span class="label">Name:</span>
+                <span class="value">{{ personalInfo.name }}</span>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <i class="pi pi-briefcase icon"></i>
+              <div class="info-content">
+                <span class="label">Title:</span>
+                <span class="value">{{ personalInfo.title }}</span>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <i class="pi pi-map-marker icon"></i>
+              <div class="info-content">
+                <span class="label">Location:</span>
+                <span class="value">{{ personalInfo.location }}</span>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <i class="pi pi-envelope icon"></i>
+              <div class="info-content">
+                <span class="label">Email:</span>
+                <span class="value">{{ personalInfo.email }}</span>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <i class="pi pi-calendar icon"></i>
+              <div class="info-content">
+                <span class="label">Experience:</span>
+                <span class="value">{{ personalInfo.experience }}</span>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <i class="pi pi-chart-bar icon"></i>
+              <div class="info-content">
+                <span class="label">Projects:</span>
+                <span class="value">{{ personalInfo.projects }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="interests-section">
+      <h4 class="subsection-title text-center">Interests & Passions</h4>
+      <div class="interests-grid">
+        <div class="interest-item" *ngFor="let interest of interests">
+          <div class="interest-card">
+            <i [class]="'pi ' + interest.icon"></i>
+            <span>{{ interest.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qualities-section">
+      <h4 class="subsection-title text-center">What Makes Me Different</h4>
+      <div class="qualities-grid">
+        <div class="quality-card" *ngFor="let quality of qualities">
+          <div class="quality-header">
+            <i [class]="'pi ' + quality.icon"></i>
+            <h5>{{ quality.title }}</h5>
+          </div>
+          <p class="quality-description">{{ quality.description }}</p>
+          <div class="quality-progress">
+            <div class="progress-label">
+              <span>Proficiency</span>
+              <span>{{ quality.progress }}%</span>
+            </div>
+            <p-progressBar 
+              [value]="quality.progress" 
+              [style]="{'height': '8px'}"
+              [showValue]="false"
+            ></p-progressBar>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
